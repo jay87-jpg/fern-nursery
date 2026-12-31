@@ -11,6 +11,7 @@
 <meta property="og:description" content="Tell us where the plant will live. We show you what grows well there.">
 <meta property="og:image" content="https://jay87-jpg.github.io/fern-nursery/img/hero.webp">
 <meta name="theme-color" content="#17301F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -18,6 +19,7 @@
 <style>
 :root{--leaf:#17301F;--moss:#24472F;--pale:#E6EFD9;--sap:#BFD8A6;--hib:#C21E3A;--soil:#5B3B26;--ink:#13221A;--mute:#4E6355;--line:#D3DECA}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--pale);color:var(--ink);font:400 19px/1.6 "Familjen Grotesk",system-ui,sans-serif}
 img{display:block;max-width:100%}
@@ -112,6 +114,39 @@ section{padding:clamp(72px,10vw,128px) 0}
 .around figcaption{margin-top:8px;color:var(--mute);font-size:17px}
 
 /* visit */
+
+/* care guide, stock badges, notice */
+.guide{margin:-6px 0 16px;border-top:1px solid var(--line)}
+.guide summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:17px;color:var(--leaf);cursor:pointer;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"";width:12px;height:12px;border-radius:0 50% 0 50%;background:var(--sap);transition:transform .3s}
+.guide[open] summary::after{transform:rotate(90deg);background:var(--moss)}
+.guide ul{margin:0 0 6px;padding-left:20px;font-size:16px;color:var(--mute);display:grid;gap:6px}
+.stock{align-self:flex-start;font-size:14px;font-weight:700;border-radius:99px;padding:4px 12px;margin:0 0 12px}
+.stock.in{background:var(--pale);color:var(--leaf)}
+.stock.few{background:#FCEBD0;color:#7A4A08}
+.stock.out{background:#F6DDE1;color:#8E1328}
+.notice{background:var(--pale);border-left:6px solid var(--hib);border-radius:12px;padding:16px 20px;margin:0 0 28px;font-weight:600;max-width:70ch}
+/* plant list form */
+.ticket .lab{font-weight:700;font-size:17px;margin-top:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts span{position:relative}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{margin:0;min-height:52px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border-radius:12px;border:2px solid #B9C9AE;background:#fff;cursor:pointer;font-weight:600;font-size:17px}
+.opts input:checked+label{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.opts input:focus-visible+label{outline:3px solid var(--hib);outline-offset:2px}
+.ticket label[hidden],.ticket input[hidden]{display:none}
+.ticket .fine{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.facts a{color:inherit}
+.reviews{background:var(--pale)}
+.leafs{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+.leafs li{background:#fff;border-radius:4px 40px 4px 40px;padding:26px 28px}
+.leafs p{margin:0 0 12px;font-size:19px}
+.leafs b{font-size:16px}
+.leafs span{color:var(--mute);font-size:15px}
+footer details{flex-basis:100%}
+footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff}
+footer details p{max-width:62ch;margin:4px 0 0}
 .visit{background:var(--leaf);color:var(--pale)}
 .visit .lede{color:#C9D9C0}
 .vgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -182,13 +217,14 @@ footer a{color:#fff}
         <button type="button" data-place="ground" aria-pressed="false">In the ground<small>Garden or farm</small></button>
       </div>
       <p class="lede" id="p-count" aria-live="polite" style="margin:-16px 0 24px;font-size:18px">Showing all six plants.</p>
+      <p class="notice" id="notice" hidden></p>
       <ul class="plates" id="plates">
-        <li class="plate" data-plant="money-plant" data-places="indoor"><div class="ph"><img src="img/money-plant-s.webp" srcset="img/money-plant-s.webp 560w, img/money-plant.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Variegated green and yellow money plant leaves" loading="lazy"></div><div class="tx"><h3>Money plant</h3><p class="latin">Epipremnum aureum</p><dl class="care"><div><dt>Light</dt><dd>Low to bright indirect light</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Space</dt><dd>Shelf, hanging pot or a pole to climb</dd></div></dl><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20money%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
-        <li class="plate" data-plant="snake-plant" data-places="indoor"><div class="ph"><img src="img/snake-plant-s.webp" srcset="img/snake-plant-s.webp 560w, img/snake-plant.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Tall striped snake plant leaves" loading="lazy"></div><div class="tx"><h3>Snake plant</h3><p class="latin">Dracaena trifasciata</p><dl class="care"><div><dt>Light</dt><dd>Copes with low light, likes bright</dd></div><div><dt>Water</dt><dd>Little. Let the soil dry out between waterings</dd></div><div><dt>Space</dt><dd>Floor or table, grows upright</dd></div></dl><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20snake%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
-        <li class="plate" data-plant="hibiscus" data-places="sun ground"><div class="ph"><img src="img/hibiscus-s.webp" srcset="img/hibiscus-s.webp 560w, img/hibiscus.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="A red hibiscus flower" loading="lazy"></div><div class="tx"><h3>Hibiscus</h3><p class="latin">Hibiscus rosa-sinensis</p><dl class="care"><div><dt>Light</dt><dd>Full sun for the most flowers</dd></div><div><dt>Water</dt><dd>Regularly, more in hot weather</dd></div><div><dt>Space</dt><dd>Large pot or garden bed</dd></div></dl><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20hibiscus%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
-        <li class="plate" data-plant="succulent-mix" data-places="indoor sun"><div class="ph"><img src="img/succulent-mix-s.webp" srcset="img/succulent-mix-s.webp 560w, img/succulent-mix.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Succulents and cacti in small colourful pots" loading="lazy"></div><div class="tx"><h3>Succulents and cacti</h3><p class="latin">Many kinds</p><dl class="care"><div><dt>Light</dt><dd>Bright light, some direct sun</dd></div><div><dt>Water</dt><dd>Rarely. Only when the soil is fully dry</dd></div><div><dt>Space</dt><dd>Small pots on a sunny sill or balcony</dd></div></dl><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20succulents%20and%20cacti%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
-        <li class="plate" data-plant="lemon" data-places="sun ground"><div class="ph"><img src="img/lemon-s.webp" srcset="img/lemon-s.webp 560w, img/lemon.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Ripe lemons hanging on a lemon tree" loading="lazy"></div><div class="tx"><h3>Lemon</h3><p class="latin">Citrus limon</p><dl class="care"><div><dt>Light</dt><dd>Full sun</dd></div><div><dt>Water</dt><dd>Deeply, then let the top dry</dd></div><div><dt>Space</dt><dd>A large pot with drainage, or the ground</dd></div></dl><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20lemon%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
-        <li class="plate" data-plant="guava" data-places="ground"><div class="ph"><img src="img/guava-s.webp" srcset="img/guava-s.webp 560w, img/guava.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Guava fruit on a branch" loading="lazy"></div><div class="tx"><h3>Guava</h3><p class="latin">Psidium guajava</p><dl class="care"><div><dt>Light</dt><dd>Full sun</dd></div><div><dt>Water</dt><dd>Regularly while young, less once settled</dd></div><div><dt>Space</dt><dd>Best in the ground, grows into a small tree</dd></div></dl><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20guava%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
+        <li class="plate" data-plant="money-plant" data-places="indoor"><div class="ph"><img src="img/money-plant-s.webp" srcset="img/money-plant-s.webp 560w, img/money-plant.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Variegated green and yellow money plant leaves" loading="lazy"></div><div class="tx"><h3>Money plant</h3><p class="latin">Epipremnum aureum</p><dl class="care"><div><dt>Light</dt><dd>Low to bright indirect light</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Space</dt><dd>Shelf, hanging pot or a pole to climb</dd></div></dl><details class="guide"><summary>Care guide</summary><ul><li>Soil: any loose potting mix that drains well.</li><li>Feed once a month in summer and the rains, not in winter.</li><li>Yellow leaves usually mean too much water. Let it dry more.</li><li>Pinch the tips to make it bushier. Cuttings root in a glass of water.</li></ul></details><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20money%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
+        <li class="plate" data-plant="snake-plant" data-places="indoor"><div class="ph"><img src="img/snake-plant-s.webp" srcset="img/snake-plant-s.webp 560w, img/snake-plant.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Tall striped snake plant leaves" loading="lazy"></div><div class="tx"><h3>Snake plant</h3><p class="latin">Dracaena trifasciata</p><dl class="care"><div><dt>Light</dt><dd>Copes with low light, likes bright</dd></div><div><dt>Water</dt><dd>Little. Let the soil dry out between waterings</dd></div><div><dt>Space</dt><dd>Floor or table, grows upright</dd></div></dl><details class="guide"><summary>Care guide</summary><ul><li>Soil: a gritty mix that drains fast. Cactus mix works.</li><li>In winter, water about once a month.</li><li>Soft or mushy leaves mean too much water.</li><li>Repot only when the roots crowd the pot.</li></ul></details><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20snake%20plant%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
+        <li class="plate" data-plant="hibiscus" data-places="sun ground"><div class="ph"><img src="img/hibiscus-s.webp" srcset="img/hibiscus-s.webp 560w, img/hibiscus.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="A red hibiscus flower" loading="lazy"></div><div class="tx"><h3>Hibiscus</h3><p class="latin">Hibiscus rosa-sinensis</p><dl class="care"><div><dt>Light</dt><dd>Full sun for the most flowers</dd></div><div><dt>Water</dt><dd>Regularly, more in hot weather</dd></div><div><dt>Space</dt><dd>Large pot or garden bed</dd></div></dl><details class="guide"><summary>Care guide</summary><ul><li>Soil: rich mix with compost, kept slightly moist.</li><li>Feed every two to three weeks while it flowers.</li><li>Dropping buds often mean it dried out or was moved.</li><li>Trim after flowering to keep it bushy.</li></ul></details><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20hibiscus%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
+        <li class="plate" data-plant="succulent-mix" data-places="indoor sun"><div class="ph"><img src="img/succulent-mix-s.webp" srcset="img/succulent-mix-s.webp 560w, img/succulent-mix.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Succulents and cacti in small colourful pots" loading="lazy"></div><div class="tx"><h3>Succulents and cacti</h3><p class="latin">Many kinds</p><dl class="care"><div><dt>Light</dt><dd>Bright light, some direct sun</dd></div><div><dt>Water</dt><dd>Rarely. Only when the soil is fully dry</dd></div><div><dt>Space</dt><dd>Small pots on a sunny sill or balcony</dd></div></dl><details class="guide"><summary>Care guide</summary><ul><li>Soil: cactus mix or potting mix with plenty of sand.</li><li>Use pots with a drainage hole. Never let them stand in water.</li><li>Stretched, pale growth means it needs more light.</li><li>Water even less in the rains and in winter.</li></ul></details><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20succulents%20and%20cacti%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
+        <li class="plate" data-plant="lemon" data-places="sun ground"><div class="ph"><img src="img/lemon-s.webp" srcset="img/lemon-s.webp 560w, img/lemon.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Ripe lemons hanging on a lemon tree" loading="lazy"></div><div class="tx"><h3>Lemon</h3><p class="latin">Citrus limon</p><dl class="care"><div><dt>Light</dt><dd>Full sun</dd></div><div><dt>Water</dt><dd>Deeply, then let the top dry</dd></div><div><dt>Space</dt><dd>A large pot with drainage, or the ground</dd></div></dl><details class="guide"><summary>Care guide</summary><ul><li>Soil: well-drained mix with compost.</li><li>Feed with a fruit or citrus feed in the growing season.</li><li>Yellowing leaves can mean it is hungry or too wet.</li><li>Young trees may drop small fruit. That is normal.</li></ul></details><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20lemon%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
+        <li class="plate" data-plant="guava" data-places="ground"><div class="ph"><img src="img/guava-s.webp" srcset="img/guava-s.webp 560w, img/guava.webp 1024w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw" alt="Guava fruit on a branch" loading="lazy"></div><div class="tx"><h3>Guava</h3><p class="latin">Psidium guajava</p><dl class="care"><div><dt>Light</dt><dd>Full sun</dd></div><div><dt>Water</dt><dd>Regularly while young, less once settled</dd></div><div><dt>Space</dt><dd>Best in the ground, grows into a small tree</dd></div></dl><details class="guide"><summary>Care guide</summary><ul><li>Soil: most garden soils, as long as water drains away.</li><li>Water often for the first year until it settles.</li><li>Mulch around the base to keep the roots cool.</li><li>Prune lightly after fruiting to shape it.</li></ul></details><a class="ask" href="https://wa.me/918688670527?text=Hello%20Fern%20%26%20Field%2C%20is%20the%20guava%20in%20stock%3F" target="_blank" rel="noopener">Ask if it's in stock</a></div></li>
       </ul>
     </div>
   </section>
@@ -231,7 +267,8 @@ footer a{color:#fff}
         <h2 id="v-h">Visit the beds</h2>
         <p class="lede">Send your list first and we check the beds before you drive out.</p>
         <dl class="facts">
-          <div><dt>Where</dt><dd>Moinabad, Hyderabad</dd></div>
+          <div><dt>Where</dt><dd>Moinabad, Hyderabad. <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Moinabad%2C%20Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+          <div id="hours" hidden><dt>Open</dt><dd></dd></div>
           <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+918688670527">+91 86886 70527</a></dd></div>
           <div><dt>Bulk orders</dt><dd>For farms, offices and apartment gardens, call us</dd></div>
         </dl>
@@ -240,11 +277,33 @@ footer a{color:#fff}
       <form class="ticket" id="tk" novalidate>
         <h3>Your plant list</h3>
         <label for="k-want">Plants I want</label><textarea id="k-want" name="want" placeholder="One lemon sapling, two snake plants"></textarea>
+        <span class="lab" id="k-gl">How it gets to you</span>
+        <div class="opts" role="radiogroup" aria-labelledby="k-gl">
+          <span><input type="radio" name="get" id="k-g1" value="I will pick it up" checked><label for="k-g1">I'll pick it up</label></span>
+          <span><input type="radio" name="get" id="k-g2" value="Please deliver"><label for="k-g2">Deliver it</label></span>
+        </div>
+        <label for="k-area" id="k-area-l" hidden>Delivery area</label><input id="k-area" name="area" autocomplete="address-level2" placeholder="Gachibowli" hidden>
+        <span class="lab" id="k-xl">Extras</span>
+        <div class="opts" role="group" aria-labelledby="k-xl">
+          <span><input type="checkbox" name="pot" id="k-x1" value="Pot it up for me"><label for="k-x1">Pot it for me</label></span>
+          <span><input type="checkbox" name="plant" id="k-x2" value="Plant it in my garden"><label for="k-x2">Plant it in my garden</label></span>
+          <span><input type="checkbox" name="bulk" id="k-x3" value="Bulk order"><label for="k-x3">Bulk order</label></span>
+        </div>
+        <label for="k-for" id="k-for-l" hidden>Bulk order for</label><input id="k-for" name="for" placeholder="Farm, office, apartment garden, landscaping job" hidden>
         <label for="k-name">My name</label><input id="k-name" name="name" autocomplete="name">
+        <p class="fine">Delivery and planting are for bigger orders. We reply to say if we can do it.</p>
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn l" type="submit">Send list on WhatsApp</button>
         <p class="tmsg" id="tmsg" role="status"></p>
       </form>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
+    <div class="wrap">
+      <h2 id="rv-h">From people who took plants home</h2>
+      <p class="lede" id="rv-src" hidden><a href="#" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+      <ul class="leafs" id="rv-list"></ul>
     </div>
   </section>
 
@@ -266,7 +325,8 @@ footer a{color:#fff}
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>Fern &amp; Field plant nursery, Moinabad, Hyderabad</span><span><a href="credits.html">Photo credits</a></span></div></footer>
+<footer><div class="wrap"><span>Fern &amp; Field plant nursery, Moinabad, Hyderabad</span><span id="ig" hidden><a href="#" rel="noopener">Instagram</a></span><span id="gst" hidden></span><span><a href="credits.html">Photo credits</a></span>
+<details><summary>Privacy</summary><p>No ads, no tracking, no cookies. Your plant list stays on your phone until you press send in WhatsApp. We use your name, number and area only for your order.</p></details></div></footer>
 <script>
 (() => {
   const plates = [...document.querySelectorAll('.plate')], btns = [...document.querySelectorAll('.places button')], count = document.getElementById('p-count');
@@ -283,7 +343,10 @@ footer a{color:#fff}
     e.preventDefault(); if (f.elements.website.value) return;
     if (!f.elements.want.value.trim()) { m.textContent = 'Write at least one plant.'; f.elements.want.focus(); return; }
     if (!f.elements.name.value.trim()) { m.textContent = 'Add your name.'; f.elements.name.focus(); return; }
-    const text = `Hello Fern & Field, I am looking for:\n${f.elements.want.value.trim()}\nName: ${f.elements.name.value.trim()}`;
+    const get = (f.querySelector('[name="get"]:checked') || {}).value || 'I will pick it up';
+    if (get === 'Please deliver' && !f.elements.area.value.trim()) { m.textContent = 'Add the delivery area.'; f.elements.area.focus(); return; }
+    const extra = ['pot', 'plant', 'bulk'].filter(n => f.elements[n].checked).map(n => f.elements[n].value);
+    const text = `Hello Fern & Field, I am looking for:\n${f.elements.want.value.trim()}\n${get}` + (get === 'Please deliver' ? ` to ${f.elements.area.value.trim()}` : '') + (extra.length ? `\nAlso: ${extra.join(', ')}` : '') + (f.elements.bulk.checked && f.elements.for.value.trim() ? `\nBulk order for: ${f.elements.for.value.trim()}` : '') + `\nName: ${f.elements.name.value.trim()}`;
     try { const all = JSON.parse(localStorage.getItem('fern-lists') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('fern-lists', JSON.stringify(all)); } catch (_) {}
     window.open('https://wa.me/918688670527?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.textContent = 'WhatsApp opened with your list. Press send there to finish.';
@@ -308,6 +371,43 @@ footer a{color:#fff}
     const ul = document.getElementById('around-list');
     store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Fern & Field nursery')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
     document.getElementById('around').hidden = false;
+  }).catch(() => {});
+})();
+</script>
+<script>
+(() => {
+  // Show the extra fields only when they are needed.
+  const f = document.getElementById('tk');
+  const tie = (show, ids) => ids.forEach(id => document.getElementById(id).hidden = !show);
+  f.querySelectorAll('[name="get"]').forEach(r => r.addEventListener('change', () => tie(f.elements.get.value === 'Please deliver', ['k-area-l', 'k-area'])));
+  f.elements.bulk.addEventListener('change', () => tie(f.elements.bulk.checked, ['k-for-l', 'k-for']));
+})();
+(() => {
+  // Business details from owner.json. Each part stays hidden until it is filled in.
+  fetch('owner.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(o => {
+    if (!o) return;
+    const $ = id => document.getElementById(id);
+    if (o.instagram) { $('ig').querySelector('a').href = o.instagram; $('ig').hidden = false; }
+    if (o.gstin) { $('gst').textContent = 'GSTIN ' + o.gstin; $('gst').hidden = false; }
+    if (o.hours) { $('hours').querySelector('dd').textContent = o.hours; $('hours').hidden = false; }
+    if (o.googleMaps) $('map').href = o.googleMaps;
+    if (o.notice) { $('notice').textContent = o.notice; $('notice').hidden = false; }
+    // stock: { "lemon": "in" | "few" | "out" }
+    const L = { in: 'In stock', few: 'Only a few left', out: 'Sold out for now' };
+    Object.entries(o.stock || {}).forEach(([id, st]) => {
+      const pl = document.querySelector(`[data-plant="${CSS.escape(id)}"]`); if (!pl || !L[st]) return;
+      const b = document.createElement('span'); b.className = 'stock ' + st; b.textContent = L[st];
+      pl.querySelector('.latin').after(b);
+      const a = pl.querySelector('.ask');
+      const nm = pl.querySelector('h3').textContent.toLowerCase(), wa = t => 'https://wa.me/918688670527?text=' + encodeURIComponent(t);
+      if (st === 'out') { a.textContent = 'Ask when it is back'; a.href = wa(`Hello Fern & Field, please tell me when the ${nm} is back in stock.`); }
+      else if (st === 'in') { a.textContent = 'Keep one for me'; a.href = wa(`Hello Fern & Field, please keep the ${nm} for me.`); }
+    });
+    const rv = (o.reviews || []).filter(r => r && r.text);
+    rv.forEach(r => { const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b'), sp = document.createElement('span');
+      p.textContent = '\u201C' + r.text + '\u201D'; b.textContent = r.name || 'Customer'; sp.textContent = r.source ? ', ' + r.source : ''; li.append(p, b, sp); $('rv-list').appendChild(li); });
+    if (o.googleReviews) { $('rv-src').querySelector('a').href = o.googleReviews; $('rv-src').hidden = false; }
+    if (rv.length || o.googleReviews) $('reviews').hidden = false;
   }).catch(() => {});
 })();
 </script>
