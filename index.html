@@ -218,8 +218,109 @@ footer a{color:#fff}
 @keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 
 .hero.rest,.hero.rest *,.hero.rest *::before,.hero.rest *::after{animation-play-state:paused!important}
+
+svg.ppl *{transform-box:view-box}
+svg.ppl.off *{animation-play-state:paused!important}
+
+.ppl{display:block;width:100%;height:auto;max-width:520px;border-radius:200px 200px 20px 20px;margin-top:34px}
+.soil .ppl{border-radius:20px 200px 20px 200px}
+.sprout{animation:fgrow 6s cubic-bezier(.23,1,.32,1) infinite}
+.sprout.sp2{animation-delay:1.2s}.sprout.sp3{animation-delay:2.4s}
+@keyframes fgrow{0%{transform:scaleY(.45)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+.grower .sF{animation:ftilt 2s ease-in-out infinite alternate}
+@keyframes ftilt{from{transform:rotate(4deg)}to{transform:rotate(-8deg)}}
+.grower{animation:fstep 6s ease-in-out infinite}
+@keyframes fstep{0%,100%{transform:none}50%{transform:translateX(22px)}}
+.drops{animation:fstep 6s ease-in-out infinite}
+.drops circle{opacity:0;animation:fdrop .9s ease-in infinite}
+.drops circle:nth-child(2){animation-delay:.22s}.drops circle:nth-child(3){animation-delay:.45s}.drops circle:nth-child(4){animation-delay:.67s}
+@keyframes fdrop{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(8px,34px)}}
+.potter .sF{animation:fscoop 1.6s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes fscoop{0%,100%{transform:rotate(0)}45%{transform:rotate(28deg)}}
+.soilfall circle{opacity:0;animation:fsoil 1.6s ease-in infinite}
+.soilfall circle:nth-child(2){animation-delay:.1s}.soilfall circle:nth-child(3){animation-delay:.2s}
+@keyframes fsoil{0%,40%{opacity:0;transform:none}50%{opacity:1}80%{opacity:0;transform:translateY(14px)}100%{opacity:0}}
+.riser{animation:frise 4.8s cubic-bezier(.23,1,.32,1) infinite}
+@keyframes frise{0%{transform:translateY(16px) scaleY(.6)}60%,90%{transform:none}100%{transform:translateY(16px) scaleY(.6)}}
 </style>
 <script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
+<script>
+// People figures with jointed arms and legs (shoulder, elbow, hip, knee, head), drawn as SVG.
+// Each site sets its own look with PPL.style({...}).
+window.PPL = (() => {
+  let S = { skin: '#B07246', hair: '#22150E', line: null, lw: 2, ink: '#14213D' };
+  const P = (d, w, c) => `<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const limb = (d, w, c) => (S.line ? P(d, w + S.lw * 2, S.line) : '') + P(d, w, c || S.skin);
+  const F = c => ` fill="${c}"` + (S.line ? ` stroke="${S.line}" stroke-width="${S.lw}" stroke-linejoin="round"` : '');
+  const shade = c => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; const n = parseInt(c.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * .8).toString(16).padStart(2, '0')).join(''); };
+  // joint: outer group is what CSS animates, inner group holds the resting angle
+  const J = (cls, x, y, base, inner) => `<g class="${cls}" style="transform-origin:${x}px ${y}px"><g transform="rotate(${base || 0} ${x} ${y})">${inner}</g></g>`;
+  const at = (x, y, sc, inner, cls, flip) => `<g class="${cls || ''}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) scale(${flip ? -sc : sc} ${sc})">${inner}</g></g>`;
+
+  function faceSide(o) {
+    return `<circle cx="9" cy="-85" r="1.5" fill="${S.ink}"/><path d="M13.4 -84 l1.8 2.6 l-2 .5" stroke="${S.ink}" stroke-width="1.2" fill="none" stroke-linecap="round"/>` + P('M8.5 -78.5 q2.5 1.3 4.2 -.4', 1.5, S.ink);
+  }
+  function hairSide(o) {
+    const hc = o.hairColor || S.hair;
+    if (o.hair === 'long') return `<path d="M-8.5 -84 Q-7 -97 4 -96.5 Q13.5 -96 13.5 -88 Q6 -91 0 -88 Q-3 -80 -6 -66 Q-12 -74 -8.5 -84Z" fill="${hc}"/>`;
+    if (o.hair === 'bun') return `<circle cx="-8" cy="-92" r="5" fill="${hc}"/><path d="M-8.5 -83 Q-7 -97 4 -96.5 Q13.5 -96 13.5 -88 Q5 -90 -2 -86 Q-5 -82 -8 -78Z" fill="${hc}"/>`;
+    return `<path d="M-8.5 -81 Q-7.5 -96.5 4 -96.5 Q13.5 -96 13.5 -88 Q5 -91.5 -2 -86.5 Q-5 -83 -8 -77Z" fill="${hc}"/>`;
+  }
+  function hats(o, cx, top) {
+    let s = '';
+    if (o.cap) s += `<path d="M${cx - 11.5} ${top + 10} Q${cx - 9} ${top - 2} ${cx + 1} ${top - 1} Q${cx + 10} ${top} ${cx + 10.5} ${top + 9}Z" fill="${o.cap}"/><path d="M${cx + 8} ${top + 9} h9" stroke="${o.cap}" stroke-width="3.5" stroke-linecap="round"/>`;
+    if (o.hat) s += `<ellipse cx="${cx}" cy="${top + 4}" rx="18" ry="3.8" fill="${o.hat}"/><path d="M${cx - 9} ${top + 4} Q${cx - 8} ${top - 8} ${cx} ${top - 8} Q${cx + 8} ${top - 8} ${cx + 9} ${top + 4}Z" fill="${o.hat}"/>`;
+    if (o.toque) s += `<path d="M${cx - 10} ${top + 7} L${cx - 11} ${top - 3} Q${cx - 14} ${top - 14} ${cx - 4} ${top - 12} Q${cx} ${top - 20} ${cx + 5} ${top - 12} Q${cx + 14} ${top - 14} ${cx + 11} ${top - 3} L${cx + 10} ${top + 7}Z"${F(o.toque)}/>`;
+    return s;
+  }
+  // Side view, facing right, feet at (0,0), about 100 tall.
+  // o: shirt, pants, shorts, sleeve ('short'|'long'), apron, hair, cap/hat/toque, arms {F:[sh,el], B:[sh,el]}, legs {F:[hip,knee], B:[...]}, hold {F: svg at hand, B: svg}
+  function side(o) {
+    const A = o.arms || {}, L = o.legs || {}, H = o.hold || {}, sk = S.skin;
+    const arm = (k, far) => {
+      const [a, e] = A[k] || [8, -18], up = o.sleeve === 'none' ? sk : o.shirt, lo = o.sleeve === 'long' ? o.shirt : sk, t = c => far ? shade(c) : c;
+      return J('s' + k, 2, -66, a, limb('M2 -66 L2 -52', 6.5, t(up)) + J('e' + k, 2, -52, e, limb('M2 -52 L2 -40.5', 5.6, t(lo)) + `<circle cx="2" cy="-38" r="3.7"${F(t(sk))}/>` + (H[k] || '')));
+    };
+    const leg = (k, far) => {
+      const [h, kn] = L[k] || [0, 0], pa = far ? shade(o.pants || o.shirt) : (o.pants || o.shirt), sh = o.shorts ? (far ? shade(sk) : sk) : pa;
+      return J('h' + k, 0, -42, h, limb('M0 -42 L0 -22', 7.6, pa) + J('k' + k, 0, -22, kn, limb('M0 -22 L0 -5', 6.6, sh) + limb('M-1 -2.5 L8 -2.5', 5, o.shoes || '#2A2320')));
+    };
+    let s = arm('B', 1) + leg('B', 1) + leg('F', 0);
+    s += `<path d="M-7.5 -41 Q-10 -56 -5.5 -70 Q3 -75 9.5 -68 Q10.5 -56 7.5 -41 Z"${F(o.shirt)}/>`;
+    if (o.apron) s += `<path d="M7.5 -63 Q12 -50 10 -27 L-2 -27 Q-1 -45 3 -63Z"${F(o.apron)}/>`;
+    s += `<rect x="-.5" y="-77" width="6" height="8"${F(sk)}/>`;
+    s += J('hd', 2, -74, o.tilt || 0, `<circle cx="3" cy="-85" r="11"${F(sk)}/>` + hairSide(o) + faceSide(o) + hats(o, 2, -96));
+    s += arm('F', 0);
+    return s;
+  }
+  // Front view, feet at (0,0). o: shirt, pants, shorts, skirt, hair ('girl'|'boy'|'man'|'long'), cap/hat/toque, arms {L:[sh,el], R:[...]}, legs {L:[hip,knee], R:[...]}, hold {L,R}
+  function front(o) {
+    const A = o.arms || {}, L = o.legs || {}, H = o.hold || {}, sk = S.skin;
+    const leg = (sx, k) => { const [h, kn] = L[k] || [0, 0], pa = o.pants || sk;
+      return J('h' + k, sx * 6, -42, h, limb(`M${sx * 6} -42 L${sx * 7} -22`, 7.5, pa) + J('k' + k, sx * 7, -22, kn, limb(`M${sx * 7} -22 L${sx * 7} -5`, 6.5, o.shorts ? sk : pa) + `<ellipse cx="${sx * 9}" cy="-2.5" rx="6" ry="3"${F(o.shoes || '#2A2320')}/>`)); };
+    const arm = (sx, k) => { const [a, e] = A[k] || [0, 0], up = o.sleeve === 'none' ? sk : o.shirt, lo = o.sleeve === 'long' ? o.shirt : sk;
+      return J('s' + k, sx * 12, -66, a, limb(`M${sx * 12} -66 L${sx * 15} -52`, 6.5, up) + J('e' + k, sx * 15, -52, e, limb(`M${sx * 15} -52 L${sx * 16} -40.5`, 5.6, lo) + `<circle cx="${sx * 16}" cy="-38" r="3.7"${F(sk)}/>` + (H[k] || ''))); };
+    let s = leg(-1, 'L') + leg(1, 'R');
+    if (o.shorts) s += `<path d="M-12.5 -46 L-12.5 -28 L-1.5 -28 L0 -36 L1.5 -28 L12.5 -28 L12.5 -46Z"${F(o.shorts)}/>`;
+    s += `<rect x="-3.5" y="-76" width="7" height="9"${F(sk)}/>`;
+    s += `<path d="M-13 -69 Q-15 -54 -11 -41 Q0 -37 11 -41 Q15 -54 13 -69 Q0 -73 -13 -69Z"${F(o.shirt)}/>`;
+    if (o.apron) s += `<path d="M-9 -62 L9 -62 L11 -30 L-11 -30Z"${F(o.apron)}/>`;
+    if (o.tapeNeck) s += `<path d="M-9 -70 Q-10 -58 -8 -46 M9 -70 Q10 -58 8 -46" stroke="${o.tapeNeck}" stroke-width="3" fill="none"/>`;
+    s += arm(-1, 'L') + arm(1, 'R');
+    const hc = o.hairColor || S.hair;
+    let h = '';
+    if (o.hair === 'long') h += `<path d="M-13 -84 Q-14 -66 -10 -62 L10 -62 Q14 -66 13 -84Z" fill="${hc}"/>`;
+    h += `<circle cx="0" cy="-86" r="12"${F(sk)}/>`;
+    if (o.hair === 'long' || o.hair === 'girl') h += `<path d="M-12.5 -87 A12.5 12.5 0 0 1 12.5 -87 Q6 -94 0 -91 Q-6 -94 -12.5 -87Z" fill="${hc}"/>`;
+    else if (o.hair) h += `<path d="M-12.5 -87 A12.5 12.5 0 0 1 12.5 -87 Q4 -93 -4 -91 Q-9 -91 -12.5 -87Z" fill="${hc}"/>`;
+    h += `<circle cx="-4.5" cy="-86" r="1.6" fill="${S.ink}"/><circle cx="4.5" cy="-86" r="1.6" fill="${S.ink}"/>` + P('M-4.5 -80.5 q4.5 3.5 9 0', 1.7, S.ink);
+    h += hats(o, 0, -97);
+    s += J('hd', 0, -76, 0, h);
+    return s;
+  }
+  return { style: o => (S = { ...S, ...o }), side, front, at, J, shade, P };
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#plants">Skip to the plants</a>
@@ -275,6 +376,7 @@ footer a{color:#fff}
         <li><img src="img/seedlings-s.webp" alt="Young seedlings growing in black nursery bags" loading="lazy"><b>Pot on</b><p>Each seedling moves into its own bag or pot once it has roots.</p></li>
         <li><img src="img/beds-s.webp" alt="Beds of young plants outdoors" loading="lazy"><b>Harden off</b><p>Young plants get used to full sun outdoors before they are sold.</p></li>
       </ol>
+        <svg class="ppl" data-p="water" role="img" aria-label="Drawing: the grower watering young plants, which grow taller"></svg>
     </div>
   </section>
 
@@ -289,6 +391,7 @@ footer a{color:#fff}
           <li><b>Clay and plastic pots</b><span>Several sizes, all with drainage holes.</span></li>
           <li><b>Hanging baskets</b><span>For trailing plants like the money plant.</span></li>
         </ul>
+        <svg class="ppl" data-p="pot" role="img" aria-label="Drawing: someone scooping potting mix into a pot"></svg>
       </div>
       <img src="img/flowers-s.webp" srcset="img/flowers-s.webp 560w, img/flowers.webp 1024w" sizes="(max-width:820px) 100vw, 40vw" alt="Potted flowering plants and cacti on nursery shelves" loading="lazy">
     </div>
@@ -454,5 +557,28 @@ seen([...document.querySelectorAll('.plate')]);seen([document.querySelector('.st
 </script>
 <script>
 (()=>{const h=document.querySelector('.hero');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>h.classList.toggle('rest',!e.isIntersecting)).observe(h)})();</script>
+<script>
+(()=>{if(!window.PPL)return;
+PPL.style({skin:'#A9713F',line:null,ink:'#13221A'});const {side,front,at}=PPL;
+const G={shirt:'#24472F',pants:'#5B3B26',hat:'#D9B36A',sleeve:'long'};
+const sprout=(x,k)=>`<g class="sprout sp${k}" style="transform-origin:${x}px 124px"><path d="M${x} 124 V96" stroke="#24472F" stroke-width="3"/><path d="M${x} 104 q-14 -4 -16 -16 q12 0 16 12z" fill="#8DB874"/><path d="M${x} 98 q14 -4 16 -16 q-12 0 -16 12z" fill="#BFD8A6"/></g>`;
+const pot=x=>`<path d="M${x - 16} 122 h32 l-4 28 h-24z" fill="#B5603A"/><rect x="${x - 18}" y="118" width="36" height="7" rx="2" fill="#C8704A"/>`;
+const SC={
+water:()=>['0 0 320 170',`<rect width="320" height="170" fill="#E6EFD9"/><rect y="150" width="320" height="20" fill="#5B3B26"/>
+${sprout(180,1)}${sprout(230,2)}${sprout(280,3)}${pot(180)}${pot(230)}${pot(280)}
+${at(96,152,1.2,side({...G,arms:{F:[-74,-18],B:[-20,-40]},hold:{F:'<g transform="rotate(90 2 -38)"><path d="M-9 -46 h20 v16 h-20z" fill="#C2C9C0"/><path d="M11 -42 L27 -52" stroke="#C2C9C0" stroke-width="3.5" stroke-linecap="round"/><path d="M-9 -44 q-8 6 0 12" stroke="#C2C9C0" stroke-width="2.5" fill="none"/></g>'}}),'grower')}
+<g class="drops" fill="#7FB5D9"><circle cx="160" cy="84" r="2.4"/><circle cx="168" cy="82" r="2"/><circle cx="154" cy="86" r="2"/><circle cx="164" cy="88" r="1.8"/></g>`],
+pot:()=>['0 0 320 170',`<rect width="320" height="170" fill="#F1E6D8"/><rect y="156" width="320" height="14" fill="#8A6244"/>
+<rect x="150" y="112" width="160" height="9" rx="2" fill="#8A6244"/><path d="M162 121 V156 M298 121 V156" stroke="#5B3B26" stroke-width="5"/>
+<path d="M256 112 l8 -40 h34 l6 40z" fill="#E8DCC6"/><path d="M264 84 h34" stroke="#24472F" stroke-width="3"/><text x="268" y="102" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="10" fill="#24472F">MIX</text>
+<g class="riser" style="transform-origin:214px 96px"><path d="M214 96 V74" stroke="#24472F" stroke-width="3"/><path d="M214 82 q-13 -4 -15 -15 q11 0 15 11z" fill="#8DB874"/><path d="M214 78 q13 -4 15 -15 q-11 0 -15 11z" fill="#BFD8A6"/></g>
+<path d="M198 96 h32 l-4 16 h-24z" fill="#B5603A"/><rect x="196" y="92" width="36" height="6" rx="2" fill="#C8704A"/>
+<g class="soilfall" fill="#5B3B26"><circle cx="212" cy="80" r="2"/><circle cx="218" cy="78" r="1.6"/><circle cx="208" cy="82" r="1.6"/></g>
+${at(150,158,1.25,side({shirt:'#C21E3A',pants:'#24472F',hair:'long',sleeve:'short',arms:{F:[-96,-20],B:[-40,-50]},hold:{F:'<path d="M2 -38 L2 -26" stroke="#8A6244" stroke-width="3"/><path d="M-3 -26 h10 l-5 10z" fill="#9AA39A"/>'}}),'potter')}`]
+};
+document.querySelectorAll('svg.ppl[data-p]').forEach(s=>{const f=SC[s.dataset.p];if(!f)return;const [vb,b]=f();s.setAttribute('viewBox',vb);s.innerHTML=b});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('svg.ppl').forEach(s=>io.observe(s))}
+})();
+</script>
 </body>
 </html>
